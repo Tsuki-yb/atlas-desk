@@ -1,0 +1,19 @@
+.holdingBadge,.memberTypes .holdingBadge{color:var(--accent);background:var(--light);white-space:nowrap}
+.memberTypes:has(.holdingBadge){column-gap:3px}
+.memberTypes:has(.holdingBadge) .badge{padding-inline:5px}
+.holdingGroup summary{font-weight:600;cursor:pointer;font-size:13px}
+.holdingGroup summary small{margin-left:6px;font-weight:400;color:var(--hint)}
+.holdingRecord{margin:12px 0;padding:10px;border:1px solid var(--line);background:var(--paper);border-radius:13px}
+.shelfNotice{display:block;color:var(--sub);line-height:1.7}
+.holdingRecord p{font-size:12.5px;line-height:1.7;color:var(--sub);overflow-wrap:anywhere;margin:8px 5px}
+.holdingTop,.holdingFile,.shelfAsset,.shelfLocation{display:flex;align-items:center;gap:6px;min-width:0}
+.shelfAsset,.shelfLocation{text-align:left;flex:1;padding:7px 5px;border-radius:8px;justify-content:flex-start}
+.shelfAsset:hover,.shelfLocation:hover{background:var(--hover)}
+.shelfAsset span,.shelfLocation span{min-width:0;flex:1;display:grid;gap:4px}
+.shelfAsset b,.shelfLocation b{overflow-wrap:anywhere;font-size:13px;font-weight:550}
+.shelfLocation small{word-break:break-all;color:var(--sub);line-height:1.5;font-size:11px}
+.shelfAsset small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px}
+.shelfLocation svg,.shelfAsset svg{color:var(--accent);flex:none}
+.holdingFile{margin-top:5px;border-top:1px solid var(--line);padding-top:5px}
+.holdingFile .tool,.holdingTop .tool{width:27px;height:28px;flex:none}
+@container(max-width:710px){.gallery .memberTypes:has(.holdingBadge) .badge:not(.holdingBadge):nth-child(n+3){display:none}}

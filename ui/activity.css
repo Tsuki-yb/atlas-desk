@@ -1,0 +1,113 @@
+/* Project stage and latest update */
+#body{grid-template-columns:minmax(0,1fr)}
+#stage,header,header .search input{min-width:0}
+.phaseChip,.projectText>.phaseChip,.gallery .projectText>.phaseChip{
+  --tone:var(--accent);display:inline-flex;align-items:center;flex:none;gap:5px;
+  color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,transparent);
+  padding:2px 8px;font-size:11.5px;line-height:18px;border-radius:7px;font-weight:500;white-space:nowrap
+}
+.phaseChip i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.phaseChip.phase-review,.projectText>.phaseChip.phase-review{--tone:var(--gold)}
+.phaseChip.phase-done,.projectText>.phaseChip.phase-done{--tone:light-dark(#385fbd,#91baff)}
+.phaseChip.phase-blocked,.projectText>.phaseChip.phase-blocked{--tone:light-dark(#ae3456,#ff99ae)}
+.phaseChip.phase-paused,.projectText>.phaseChip.phase-paused{--tone:var(--sub)}
+.gallery .projectText>.phaseChip{position:absolute;left:76px;top:26px}
+.list .projectText{display:grid;grid-template-columns:minmax(0,max-content) auto;align-items:center;gap:2px 8px}
+.list .projectText>.phaseChip{justify-self:start}
+.list .projectText>span:last-child{grid-column:1/-1}
+.phasePicker.filtered{color:var(--accent);border-color:var(--focus)}
+.projectToolbar .phasePicker{padding-inline:10px}
+.projectToolbar .phasePicker>select{max-width:100px}
+@container(max-width:795px){
+  .projectToolbar .options{gap:6px}
+  .projectToolbar .projectTabs button{padding-inline:8px}
+  .projectToolbar .sort:first-of-type{padding-inline:8px}
+  .projectToolbar #matches{display:none}
+}
+@container(max-width:670px){
+  .projectToolbar .projectTabs button{padding-inline:6px;font-size:12px}
+  .projectToolbar .sort{padding-inline:7px;font-size:12px}
+  .projectToolbar .sort>svg:first-child{display:none}
+  .projectToolbar .projectTabs button svg{display:none}
+}
+@media(max-height:830px){
+  .gallery .projectText>.phaseChip{top:19px;left:68px}
+}
+.progressPanel{
+  padding:10px 12px 11px;border:1px solid color-mix(in srgb,var(--focus) 18%,var(--line));border-radius:12px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--light) 68%,transparent),transparent 100%);margin:13px 0 14px
+}
+.progressPanel .progressTop,.progressTitle,.progressTop .textlink,.activityHeading,.activityHeading>div,
+.activityEntry .eventTop,.eventMeta,.weekHeading,.focusProject>span{display:flex;align-items:center;gap:6px}
+.progressTop,.weekHeading,.activityHeading{justify-content:space-between}
+.progressTitle{font-weight:600;font-size:13.5px}
+.progressTitle svg,.progressNext b,.eventBody p b{color:var(--accent)}
+.progressTitle small{font-size:12px}
+.progressPanel small{display:block;color:var(--sub);font-size:12px}
+.progressPanel>small{margin-top:5px}
+.progressTop .textlink{font-size:12px;gap:3px}
+.progressLast,.progressNext{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-align:left;width:100%;font-size:12.5px;line-height:1.7;margin-top:5px;color:var(--soft)}
+.progressLast span{font-size:11.5px;color:var(--sub);margin-right:6px}
+.progressNext b,.eventBody p b{font-size:12px;margin-right:7px;font-weight:600}
+.progressPanel button:hover,.eventTop button:hover,.eventDescription:hover{color:var(--accent)}
+.progressPanel .progressNext{border-top:1px solid color-mix(in srgb,var(--line) 82%,transparent);padding-top:5px}
+.projectMode .projectSummary{margin-top:12px}
+
+/* Workspace activity */
+#stage.activityMode main{container-type:inline-size;padding-bottom:0}
+.activityHeading{margin:4px 0 20px}
+.activityHeading h1{font-size:25px;color:var(--heading);font-weight:620}
+.activityHeading>div{gap:12px}
+.activityHeading p{font-size:13px;color:var(--sub);margin:5px 0 0}
+.activityFilters{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:8px;flex-wrap:wrap}
+.activityScroll{flex:1;scrollbar-gutter:stable;min-height:0;overflow:auto}
+.activityLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,26cqw,318px);gap:clamp(18px,3.2cqw,46px);padding:8px 8px 36px 0}
+.activityFeed,.activityAside,.eventBody{min-width:0}
+.activityDate{font-size:13px;font-weight:600;color:var(--sub);margin:25px 0 14px;display:flex;align-items:center;gap:15px}
+.activityDate:first-child{margin-top:4px}
+.activityDate::after{content:'';height:1px;background:var(--line);flex:1}
+.activityEntry{position:relative;display:grid;grid-template-columns:42px 32px minmax(0,1fr);gap:14px;padding-bottom:14px}
+.activityEntry:has(+.activityEntry)::before{content:'';position:absolute;top:24px;bottom:-17px;left:71px;width:1px;background:var(--line)}
+.activityEntry time{padding-top:14px;color:var(--hint);font-size:12px}
+.activityDot{display:grid;place-items:center;margin-top:8px;width:32px;height:32px;border-radius:11px;background:var(--light);color:var(--accent);z-index:1}
+.activityDot.source-files,.activityDot.source-archive{background:var(--elevated);color:var(--sub)}
+.activityDot.source-note{color:light-dark(#385fbd,#96bdff);background:light-dark(#e2ecff,#1a2a4a)}
+.activityDot.source-final{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.eventBody,.activityAside section{padding:15px 18px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.eventBody:hover{border-color:var(--edge)}
+.eventTop>button{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%;min-width:0;display:block;text-align:left}
+.eventTop .eventSource,.eventMeta span{margin-left:auto;color:var(--hint);font-size:12px;max-width:35%;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.eventDescription{display:-webkit-box;margin-top:8px;width:100%;text-align:left;color:var(--soft);line-height:1.75;font-size:13.5px;overflow-wrap:anywhere;white-space:pre-line;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.eventBody p{margin:6px 0 0;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.eventMeta{margin-top:12px;gap:18px}
+.eventMeta .textlink,.weekHeading .textlink{display:inline-flex;gap:4px;align-items:center;font-size:12px}
+.eventMeta .textlink svg,.weekHeading svg{width:14px}
+.activityAside section{padding:17px 18px;margin:0 0 16px}
+.activityAside .weekPlot{background:radial-gradient(ellipse 100% 115% at 100% 0%,#8477ff2b,transparent),var(--card)}
+.weekHeading,.activityAside h3{font-size:14px;font-weight:600;margin:0}
+.weekTotal{margin:5px 0;font-size:12px;color:var(--hint)}
+.weekTotal b{font-size:26px;font-weight:600;color:var(--ink);margin-right:3px}
+.weekBars{display:flex;align-items:end;justify-content:space-between;gap:8px}
+.weekBars span{display:grid;gap:6px;flex:1;text-align:center;color:var(--hint);font-size:11px}
+.weekBars i{border-radius:4px 4px 1px 1px;background:var(--edge)}
+.weekBars .filled{background:linear-gradient(155deg,#a69cff,#6057de)}
+.activityAside h3 small{margin-left:4px;color:var(--hint);font-size:12px}
+.focusProject{width:100%;display:block;text-align:left;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.focusProject:is(:hover,:focus-visible) b,.activityAside summary{color:var(--accent)}
+.focusProject b,.focusProject small{font-size:13px;font-weight:500;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.focusProject b{flex:1}
+.focusProject small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;font-size:12px;color:var(--sub);margin-top:4px;line-height:1.65;font-weight:400}
+.activityAside summary{font-size:12px;margin-top:12px;cursor:pointer}
+.moreActivity{margin-left:100px}
+@container(max-width:880px){
+  .activityLayout{grid-template-columns:minmax(0,1fr) 214px;gap:16px}
+  .activityAside section,.eventBody{padding:13px}
+  .activityEntry{gap:9px;grid-template-columns:35px 30px minmax(0,1fr)}
+  .activityEntry:has(+.activityEntry)::before{left:59px}
+  .eventTop>button{max-width:56%}
+}
+@container(max-width:690px){
+  .activityLayout{grid-template-columns:minmax(0,1fr)}
+  .activityHeading h1{font-size:22px}
+  .activityHeading>div{gap:6px}
+}

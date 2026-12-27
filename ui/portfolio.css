@@ -1,0 +1,139 @@
+/* Compact project library and grouped navigation. */
+:root{--card-glow:0;--nav:200px;--side:clamp(310px,23vw,380px)}
+:root[data-theme="light"]{--card-glow:0}
+#sidebar{background:var(--rail)}
+#sidebar nav h6{letter-spacing:.4px;margin-top:19px}
+#sidebar .managementToggle{margin-top:16px;border-top:1px solid var(--line);border-radius:0;padding-top:14px}
+.managementToggle>svg:last-child{margin-left:auto}
+.managementNav{margin:3px 0 0 9px;padding-left:6px;border-left:1px solid var(--line)}
+.managementNav button{font-size:12px;padding-block:6px}
+.rail .managementNav{margin-left:0;padding-left:0;border:0}
+.rail .managementToggle>svg:last-child{display:none}
+.commandKey{padding:0;margin:0;color:var(--hint)}
+.commandKey:hover{color:var(--accent)}
+.libraryHead{display:flex;align-items:center;justify-content:space-between;flex:none;border-bottom:1px solid var(--line);padding:4px 0 18px;gap:15px}
+.libraryHead h1{font-size:25px;font-weight:650;line-height:1.45;margin:0 0 4px;letter-spacing:.1px}
+.libraryHead small{color:var(--sub);font-size:12px}
+.libraryHeadActions{display:flex;gap:4px}
+.libraryHeadActions .tool{color:var(--sub);border:1px solid var(--line);border-radius:9px;width:33px;height:33px}
+.libToolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 0 5px}
+.libControl{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.libControl.right{margin-left:auto}
+.libToolbar .sort{border:1px solid var(--line);background:var(--surface);font-size:13px}
+.libToolbar .sort select{max-width:160px}
+.libSegment{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.libSegment button{min-height:26px;padding:0 9px;border-radius:6px;font-size:13px;color:var(--sub)}
+.libSegment button[aria-pressed=true]{background:var(--light);color:var(--accent);font-weight:600}
+.libToolbar .views{background:var(--surface);border:1px solid var(--line)}
+.libToolbar .views button[aria-pressed=true]{background:var(--light);color:var(--accent)}
+.libContext{display:flex;align-items:center;gap:8px;min-height:29px;flex:none;padding:2px 0 9px;color:var(--sub)}
+.libContext:has(.libQuick){flex-wrap:wrap;row-gap:4px;padding-top:5px}
+.libQuick{display:flex;align-items:stretch;gap:3px;min-width:0;max-width:100%}
+.libQuick button{flex:auto;gap:5px;padding:4px 9px;min-height:29px;border-radius:8px;white-space:nowrap;color:var(--sub);font-size:12.5px}
+.libQuick small{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--hint)}
+.libQuick button:hover{background:var(--hover);color:var(--ink)}
+.libQuick button[aria-pressed=true]{background:var(--light);color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--selected-edge)}
+.libQuick button[aria-pressed=true] small{color:inherit}
+.libQuick+.libPath:not(:has(> :not([hidden]))){display:none}
+.libQuick+.libPath{max-width:100%}
+.libQuick+.libPath b{max-width:min(32cqw,250px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libQuick+.libPath .miniFilter{overflow-wrap:anywhere}
+.libQuick+.libPath .textlink{font-size:12px}
+.libContext #matches{margin-left:auto;white-space:nowrap}
+.libPath{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.libPath b{font-size:12px;color:var(--accent)}
+.miniFilter{border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:3px 7px;font-size:11px;color:var(--sub)}
+.viewsSelect{font-size:11px;height:28px;border:1px solid var(--line)}
+.viewsSelect select{max-width:110px;height:26px}
+.libraryFilterForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.libraryFilterForm .textlink{justify-self:start}
+.libraryGrid{gap:10px;align-content:start}
+.libraryGrid .categoryHead{grid-column:1/-1;margin-top:10px;padding:8px 0 3px;border-bottom:1px solid var(--line)}
+.categoryHead:first-child{margin-top:0}
+.categoryHead button{justify-content:flex-start;width:100%;gap:9px;color:var(--soft);font-size:13px}
+.categoryHead button:hover{color:var(--accent)}
+.categoryHead small{color:var(--hint);font-weight:400}
+.categoryHead svg{margin-left:auto}
+.libraryGrid.gallery{grid-template-columns:repeat(auto-fill,minmax(min(226px,100%),1fr))}
+.libraryGrid .projectCard,.seriesCard{border-radius:12px;box-shadow:none;background:var(--card)}
+.libraryGrid .slimCard.chosen,.libraryGrid:not(:has(.projectRow.selected)) .seriesCard.chosen{background:var(--selected);border:1px solid var(--focus);box-shadow:inset 0 0 0 .5px var(--focus)}
+.slimCard::before{display:none!important}
+.libraryGrid.gallery .slimCard .projectRow{grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;gap:9px 10px;padding:14px;min-height:118px}
+.slimIcon,.seriesSymbol{display:grid;place-items:center;flex:none;border-radius:9px;background:var(--light);color:var(--accent);width:33px;height:33px}
+.slimIcon{grid-column:1;grid-row:1}
+.libraryGrid.gallery .slimCard .projectText{grid-column:2;grid-row:1;min-height:58px;padding-right:18px}
+.libraryGrid .projectText strong{font-size:14px;line-height:1.55;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.libraryGrid .projectText>span{font-size:12px;line-height:1.5;-webkit-line-clamp:2}
+.slimMeta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--hint);font-size:11px;min-width:0}
+.slimMeta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libraryGrid.gallery .slimMeta{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:8px}
+.slimStatus{color:var(--sub);white-space:nowrap}
+.slimStatus.review{color:var(--gold)}
+.slimStatus.running{color:var(--accent)}
+.libraryGrid.gallery .cardTools{top:8px;right:7px;gap:1px}
+.libraryGrid.gallery .cardTools .tool:first-child{display:none}
+.libraryGrid .cardTools .tool{width:25px;height:25px}
+.libraryGrid.list .slimCard .projectRow{grid-template-columns:35px minmax(0,1fr) minmax(90px,190px);grid-template-rows:auto;gap:10px;padding:10px 43px 10px 12px;min-height:57px}
+.libraryGrid.list .projectText{grid-column:auto;grid-row:auto;display:flex;flex-direction:column;align-items:stretch}
+.libraryGrid.list .projectText strong{display:block;white-space:nowrap;text-overflow:ellipsis}
+.libraryGrid.list .slimMeta{justify-content:flex-end;gap:12px}
+.seriesCard{border:1px solid var(--line);min-width:0;overflow:hidden}
+.seriesCard:hover{background:var(--hover);border-color:var(--edge)}
+.seriesButton{display:flex;width:100%;justify-content:flex-start;text-align:left;gap:12px;padding:14px;min-height:118px;align-items:flex-start}
+.seriesCaption{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.seriesCaption strong{font-size:15px;font-weight:620;color:var(--heading);overflow-wrap:anywhere}
+.seriesCaption small{font-size:12px;color:var(--accent)}
+.seriesCaption span{font-size:12px;color:var(--sub);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.seriesButton>svg{align-self:center;color:var(--hint)}
+.seriesSymbol{background:color-mix(in srgb,var(--primary) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.list .seriesButton{min-height:57px;padding:10px 13px;align-items:center}
+.list .seriesCaption{display:grid;grid-template-columns:minmax(0,1fr) 85px;gap:2px 10px}
+.list .seriesCaption span{grid-column:1/-1;white-space:nowrap;text-overflow:ellipsis}
+.list .seriesCaption small{justify-self:end;font-size:12px}
+.portfolioLine{display:flex;align-items:center;gap:7px;justify-content:space-between;font-size:12px;color:var(--accent);padding:6px 0}
+.portfolioLine span{min-width:0;overflow-wrap:anywhere}
+.portfolioLine button{flex:none;width:26px;height:26px}
+.portfolioPanel{margin-top:5px}
+.portfolioPanel details,.moreProject details{border-top:1px solid var(--line);padding-top:7px}
+.moreProject details{margin-top:11px}
+.moreProject summary,.portfolioPanel summary{font-size:12px;color:var(--sub);padding:7px 0}
+.sourceLine{font-size:11px;color:var(--sub);padding:4px 0;overflow-wrap:anywhere}
+.relationRow{display:flex;flex-direction:column;align-items:flex-start;padding:3px 0;overflow-wrap:anywhere}
+.relationRow small{font-size:11px;color:var(--hint)}
+.continueAI{margin-top:11px;width:100%;min-height:35px}
+.projectMode .panelbody .projectSummary{margin:9px 0 8px}
+.projectMode .panelbody .labelInspector{margin:7px 0 2px}
+.commandPane{display:flex;flex-direction:column;gap:10px}
+.commandInput{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--paper);color:var(--sub)}
+.commandInput input{flex:1;min-width:0;outline:none;color:var(--ink)}
+#commandResults{max-height:50vh;overflow:auto}
+.commandRow{display:flex;align-items:center;gap:8px}
+.commandHit{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;padding:7px 8px;border-radius:7px;min-width:0}
+.commandHit:hover{background:var(--hover)}
+.commandHit:focus-visible{background:var(--light);color:var(--accent)}
+.commandHit>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}
+.commandHit b,.commandHit small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.commandHit small{font-size:11px;color:var(--sub)}
+.commandRow>.tool{flex:none}
+@media(max-width:1370px){:root{--nav:185px;--side:310px}}
+@media(max-width:760px){
+  #body:has(.libQuick) header .search{min-width:0;padding-inline:7px;gap:4px}
+}
+@container(max-width:890px){
+  .libContext:has(.viewsSelect) .libQuick+.libPath:has(b,.miniFilter){order:1;flex-basis:100%}
+}
+@container(max-width:760px){
+  .libQuick~.viewsSelect{margin-left:auto}
+}
+@container(max-width:630px){.libToolbar .libSort>svg:first-child{display:none}.libToolbar .libSort select{max-width:85px}.libToolbar .sort select{max-width:130px}}
+@container(max-width:625px){
+  .libQuick{gap:2px}
+  .libQuick button{padding-inline:6px;gap:4px;font-size:12px}
+  .libQuick small{font-size:11px}
+}
+@container(max-width:410px){
+  .libQuick{width:100%}
+  .libQuick button{flex-direction:column;gap:0;line-height:1.35;padding:3px 2px}
+}
+@media(max-height:830px){.libraryHead{padding:1px 0 10px}.libraryHead h1{font-size:22px}.libToolbar{padding-top:9px}.libraryGrid.gallery .slimCard .projectRow,.seriesButton{min-height:106px;padding:11px}.libraryGrid.gallery .slimCard .projectText{min-height:49px}}
+@media(max-width:800px){.libraryGrid.gallery{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}.libControl.right{margin-left:0}.libToolbar{gap:6px}}

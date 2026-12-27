@@ -1,0 +1,74 @@
+/* Project overview and live document pane */
+@media(min-width:1176px){
+  #stage.projectMode{--side:clamp(350px,27vw,480px)}
+}
+@media(max-width:1175px){
+  #stage.projectMode.expanded #inspector{width:min(430px,50vw)}
+}
+.projectMode .deskHead{height:52px}
+.projectMode .deskBody{animation:none}
+.deskBody .metaLine{gap:10px}
+.deskBody .metaLine time{color:var(--hint);margin-left:auto}
+.deskStage,.deskPicker{position:relative;display:flex;align-items:center;gap:3px;cursor:pointer;border-radius:8px}
+.deskStage select,.deskPicker select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.deskStage:focus-within,.deskPicker:focus-within{outline:2px solid var(--focus)}
+.deskStage:hover,.deskPicker:hover{background:var(--hover)}
+.deskTabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:10px 0 12px}
+.deskTabs button{position:relative;font-size:13px;font-weight:550;gap:4px;min-height:37px;color:var(--sub);padding:0 3px}
+.deskTabs button[aria-pressed=true],.deskTabs button:hover{color:var(--accent)}
+.deskTabs button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--accent);border-radius:2px}
+.deskTabs i,.deskPreviewHead .watching::before{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.deskPreviewHead,.deskFileActions,.deskProgress>div{display:flex;align-items:center;gap:8px}
+.deskPreviewHead{margin:0 0 7px}
+.deskPreviewHead>span{font-size:12px;font-weight:550;color:var(--soft);display:flex;align-items:center;gap:7px;margin-right:auto}
+.deskPreviewHead .watching::before{content:"";background:var(--accent);box-shadow:0 0 0 3px var(--light);margin-left:3px}
+.deskPreviewHead .tool,.deskFileActions .tool{width:25px;height:25px}
+.deskPreviewHead .textlink,.deskFileActions .textlink,.deskProgress .textlink{font-size:12px;gap:5px}
+.deskPreview,.deskEmpty{border:1px solid var(--edge);border-radius:13px;overflow:hidden;background:var(--card)}
+.deskEmpty{display:grid;justify-items:center;align-content:center;gap:10px;color:var(--sub);font-size:13px;min-height:120px;padding:12px;overflow-wrap:anywhere}
+.deskPicker{padding:10px 12px;gap:10px;border-radius:12px 12px 0 0}
+.deskPicker span:nth-child(2){min-width:0;flex:1}
+.deskPicker b,.deskPicker small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.deskPicker b{font-size:13px;font-weight:600;color:var(--heading)}
+.deskPicker small{font-size:11px;margin-top:3px}
+.deskPicker>svg{color:var(--sub)}
+.deskPage{height:clamp(155px,27vh,345px);position:relative;border-block:1px solid var(--line);overscroll-behavior:contain}
+.deskPage pre{margin:0;padding:13px 15px;font:12px/1.75 Consolas,"Microsoft YaHei",monospace}
+.deskPage .mdText{padding:12px 15px;font-size:12.5px}
+.deskPage .mdText h2{font-size:16px;padding-bottom:7px;margin:3px 0 7px}
+.deskPage .mdText :is(h3,h4){margin:12px 0 6px;font-size:14px}
+.deskPage .mdText :is(p,.mdPoint){font-size:12.5px;line-height:1.75;margin:4px 0}
+.deskPage .mdText code{font-size:12px}
+.deskPage td{padding:6px;font-size:12px;max-width:250px}
+.deskPage .empty{padding:15px 12px}
+.deskPage .empty p{margin:6px 0}
+.deskFileActions{padding:7px 11px;gap:15px}
+.deskFileActions .tool{margin-left:auto}
+.deskProgress{margin-top:18px}
+.deskProgress>div{justify-content:space-between;margin-bottom:8px}
+.deskLink{gap:6px;color:var(--heading);font-size:14px;font-weight:600}
+.deskLink:hover{color:var(--accent)}
+.deskProgress p{line-height:1.75}
+.deskNext{margin-top:10px;padding:9px 11px;background:color-mix(in srgb,var(--light) 52%,transparent);border-radius:8px}
+.deskNext b{color:var(--accent);margin-right:8px;font-weight:550}
+.deskFiles{margin:13px 0}
+.deskBody [data-desk=results] section:first-child{margin-top:0;border:0;padding-top:3px}
+.deskBody [data-desk=manage] .member button:first-child{min-width:0}
+.deskActions{display:grid;grid-template-columns:minmax(0,1fr) 36px auto 36px;gap:7px;padding-block:14px}
+.deskActions .primary,.deskActions .secondary,.deskActions .tool{min-height:36px;height:36px;padding:0 8px;white-space:nowrap;font-size:13px}
+.deskActions .tool{width:36px}
+.libraryGrid .slimIcon{color:color-mix(in srgb,var(--hue) 65%,var(--ink));background:color-mix(in srgb,var(--hue) 15%,var(--surface))}
+.libraryGrid .slimMeta small{font-size:11.5px;font-variant-numeric:tabular-nums}
+.libraryGrid .phaseChip{font-size:11px;padding:1px 6px}
+.libraryGrid .slimCard .slimMeta{min-height:22px}
+.libraryGrid.list .projectText>span{max-width:100%}
+.libraryGrid .seriesCard:focus-within{outline:1px solid var(--accent);outline-offset:-2px}
+@media(max-height:780px){
+  .projectMode .deskHead{height:40px}
+  .projectMode .deskBody h2{font-size:18px}
+  .deskTabs{margin:5px 0 7px}
+  .deskTabs button{min-height:33px}
+  .deskPage{height:clamp(132px,24vh,190px)}
+  .deskActions{padding-block:10px}
+  .deskProgress{margin-top:12px}
+}

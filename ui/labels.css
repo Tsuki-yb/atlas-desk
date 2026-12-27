@@ -1,0 +1,79 @@
+/* The project classification stays separate from directory roles and milestones. */
+.classBar,.natureSwitch,.tagShortcuts,.stampLine,.labelInspector,.labelPalette{display:flex;align-items:center}
+.classBar{gap:12px;flex:none;margin:16px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.classBar+.projectToolbar{padding:10px 0 13px}
+.natureSwitch{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:3px;gap:2px;flex:none}
+.natureSwitch button{height:29px;padding:0 11px;gap:7px;border-radius:8px;font-weight:500;font-size:13px;color:var(--sub);white-space:nowrap}
+.natureSwitch small{font-size:11px;opacity:.84;font-variant-numeric:tabular-nums}
+.natureSwitch button[aria-pressed=true]{background:var(--light);color:var(--accent);box-shadow:inset 0 0 0 1px #8379ff1a}
+.natureSwitch button:hover,.tagShortcut:hover,.labelTag:hover,.labelChoices button:hover,.labelType:is(button):hover{background:var(--hover);color:var(--ink)}
+.tagShortcuts{min-width:0;gap:3px;flex:1;justify-content:flex-end;overflow:hidden}
+.tagShortcut{padding:6px 9px;border-radius:7px;gap:3px;font-size:12px;color:var(--sub);white-space:nowrap}
+.tagShortcut i,.classSelect>span{font-style:normal;color:var(--hint)}
+.tagShortcut[aria-pressed=true],.labelTag[aria-pressed=true],.classSelect.selected{color:var(--accent);background:var(--light);border-color:var(--focus)}
+.classSelect{gap:7px;flex:none;background:var(--surface);border:1px solid var(--line);font-size:12px}
+.classSelect select{width:90px;overflow:hidden;text-overflow:ellipsis}
+.classSelect.selected select{width:auto;max-width:146px}
+.classBar>.tool{width:26px;height:30px;flex:none;margin-left:-8px}
+.projectStamp{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;justify-content:center}
+.gallery .projectStamp{position:absolute;left:74px;right:70px;top:16px;height:43px}
+.stampLine{max-width:100%;gap:7px;line-height:1.45;white-space:nowrap;font-size:12px}
+.labelType{color:var(--type);font-weight:550;flex:none;display:inline-flex;align-items:center;gap:5px}
+.labelType.permanent{--type:light-dark(#335db3,#9dbdff)}
+.labelType.transient{--type:light-dark(#8044ad,#d5aaff)}
+.labelType:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.labelType.transient:before{background:none;border:1.5px solid;width:7px;height:7px}
+.leadTag{color:var(--sub);border-left:1px solid var(--edge);padding-left:7px;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.gallery .memberTypes{flex-wrap:nowrap;min-width:0;gap:3px}
+.gallery .memberTypes>.badge{white-space:nowrap;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gallery .projectStamp .phaseChip,.list .projectStamp .phaseChip{font-size:10.5px;line-height:15px;padding:1px 6px;white-space:nowrap}
+.list .projectStamp{max-width:140px;margin-right:8px}
+.list .memberTypes{justify-content:flex-end;max-width:min(320px,36cqw);row-gap:3px}
+.list .projectText{display:flex;min-width:0;align-items:stretch}
+.labelInspector{gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.labelInspector .labelType,.labelTag{border:1px solid var(--line);border-radius:7px;padding:4px 8px;line-height:16px;font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.labelInspector .labelType{background:color-mix(in srgb,var(--type) 9%,transparent);border-color:color-mix(in srgb,var(--type) 22%,transparent)}
+.labelInspector .labelType span{opacity:.8;font-size:15px}
+.labelTag{background:var(--surface);color:var(--soft)}
+.labelInspector .tool{height:25px;width:25px;color:var(--hint)}
+.labelInspector .tool svg{height:14px;width:14px}
+.labelChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.labelChoices button{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:4px;padding:14px 16px;color:var(--soft);border:1px solid var(--line);border-radius:12px}
+.labelChoices button[aria-pressed=true]{border-color:var(--focus);color:var(--accent);background:var(--light)}
+.labelChoices strong{font-size:15px}
+.labelPalette{gap:7px;flex-wrap:wrap}
+.labelPalette .labelTag{font-size:13px;padding:6px 11px;border-radius:9px}
+.labelEditor>b{overflow-wrap:anywhere;font-size:16px}
+.labelEditor>.textlink{justify-self:start}
+.labelEditor small{color:var(--sub);line-height:1.65}
+@container(max-width:870px){
+  .tagShortcut:nth-child(n+4){display:none}
+  .classBar{gap:8px}
+  .natureSwitch button{padding-inline:9px}
+}
+@container(max-width:760px){
+  .tagShortcut:nth-child(n+3){display:none}
+  .gallery .projectStamp{left:70px;right:67px;top:15px}
+  .stampLine{font-size:11.5px;gap:5px}
+}
+@container(max-width:666px){
+  .tagShortcut,.list .memberTypes>.badge{display:none}
+  .classSelect.selected select{max-width:112px}
+  .classBar{gap:7px}
+  .natureSwitch button{font-size:12px;padding-inline:7px;gap:5px}
+}
+@container(max-width:468px){
+  .natureSwitch small,.classSelect>span{display:none}
+  .classSelect select,.classSelect.selected select{max-width:86px}
+  .classBar{flex-wrap:wrap}
+}
+@media(max-height:830px){
+  .classBar{margin-top:11px;padding-bottom:9px}
+  .classBar+.projectToolbar{padding:7px 0 10px}
+  .natureSwitch button{height:26px}
+  .gallery .projectStamp{top:11px;left:64px;height:37px}
+  .classSelect select{height:30px}
+}
+@media(min-height:831px) and (max-height:960px){
+  .gallery .projectStamp{top:14px}
+}

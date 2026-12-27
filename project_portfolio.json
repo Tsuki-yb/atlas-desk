@@ -1,0 +1,95 @@
+{
+  "categories": [
+    {
+      "id": "teaching",
+      "title": "教学资料"
+    },
+    {
+      "id": "research",
+      "title": "科研分析"
+    },
+    {
+      "id": "software",
+      "title": "软件开发"
+    },
+    {
+      "id": "hardware",
+      "title": "硬件工程"
+    },
+    {
+      "id": "commerce",
+      "title": "电商运营"
+    },
+    {
+      "id": "media",
+      "title": "影音制作"
+    },
+    {
+      "id": "design",
+      "title": "视觉设计"
+    },
+    {
+      "id": "campus",
+      "title": "校园事务"
+    },
+    {
+      "id": "coursework",
+      "title": "课程作业"
+    },
+    {
+      "id": "maintenance",
+      "title": "系统维护"
+    },
+    {
+      "id": "documents",
+      "title": "文档整理"
+    },
+    {
+      "id": "other",
+      "title": "综合事务"
+    }
+  ],
+  "parents": [
+    {
+      "id": "series:physics-mechanics",
+      "title": "高中物理 · 力学",
+      "category": "teaching"
+    },
+    {
+      "id": "series:physics-electricity",
+      "title": "高中物理 · 电学",
+      "category": "teaching"
+    },
+    {
+      "id": "series:physics-curriculum",
+      "title": "高中物理 · 综合课程",
+      "category": "teaching"
+    },
+    {
+      "id": "series:chem-aqueous",
+      "title": "高中化学 · 水溶液体系",
+      "category": "teaching"
+    },
+    {
+      "id": "series:chem-organic",
+      "title": "高中化学 · 有机化学",
+      "category": "teaching"
+    },
+    {
+      "id": "series:chem-curriculum",
+      "title": "高中化学 · 课程与习题",
+      "category": "teaching"
+    },
+    {
+      "id": "series:bio-curriculum",
+      "title": "高中生物 · 课程与专题",
+      "category": "teaching"
+    },
+    {
+      "id": "series:science-integrated",
+      "title": "高中理科 · 综合资料与测评",
+      "category": "teaching"
+    }
+  ],
+  "projects": {}
+}

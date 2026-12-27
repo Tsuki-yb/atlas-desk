@@ -1,0 +1,13 @@
+.ar-review { display:grid; gap:10px; padding:12px; border:1px solid var(--line, #85859b55); border-radius:10px; }
+.ar-review h4 { margin:0; }
+.ar-estimate { display:flex; flex-wrap:wrap; gap:8px 16px; }
+.ar-estimate span { display:grid; gap:4px; font-size:12px; }
+.ar-estimate b { font-size:15px; }
+.ar-list summary { cursor:pointer; font-weight:600; }
+.ar-scroll { max-height:220px; overflow:auto; margin-top:6px; }
+.ar-item { display:flex; align-items:start; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line, #85859b33); }
+.ar-item div { min-width:0; overflow-wrap:anywhere; }
+.ar-item small { display:block; margin-top:3px; }
+.ar-status { font-size:12px; white-space:nowrap; border-radius:5px; padding:3px 7px; background:#85859b22; }
+.ar-missing,.ar-offline,.ar-unavailable { color:#d66c37; }
+.ar-selected,.ar-included,.ar-available,.ar-verified { color:#238b72; }

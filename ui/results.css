@@ -1,0 +1,30 @@
+.resultTabs { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; }
+.resultTabs .current { border-color:currentColor; font-weight:600; }
+.resultList { display:flex; flex-direction:column; gap:8px; padding:10px 16px; overflow:auto; }
+.resultCard { display:flex; align-items:center; gap:12px; border:1px solid var(--line, #8885); border-radius:12px; padding:10px 12px; }
+.resultCard.chosen { border-color:var(--accent, #8795db); background:var(--hover, #8795db16); }
+.resultSelect { flex:1; min-width:0; border:0; background:none; color:inherit; text-align:left; display:grid; gap:5px; cursor:pointer; }
+.resultSelect strong,.resultSelect small,.resultSelect span,.resultVersionText small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.resultSelect span,.resultDetails small { color:var(--muted, #888); font-size:12px; }
+.resultDetails { display:grid; gap:10px; min-width:0; }
+.resultDetailTop { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.resultDetailTop h3 { margin:0; overflow-wrap:anywhere; }
+.resultVersion { display:grid; gap:8px; border-top:1px solid var(--line, #8885); padding-top:10px; }
+.resultVersionText { display:grid; gap:4px; min-width:0; }
+.resultVersionText b { overflow-wrap:anywhere; }
+.resultButtons { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.resultProject { display:grid; gap:8px; }
+.resultProject details { border-top:1px solid var(--line, #8885); padding:8px 0; }
+.resultProject summary { cursor:pointer; overflow-wrap:anywhere; }
+.resultProject details .resultDetails { margin-top:10px; }
+.resultList{flex:1;padding:1px 4px 10px 0;min-height:0}
+.resultCard{background:var(--card)}
+.resultSelect{justify-content:stretch}
+.resultSelect span,.resultDetails small{color:var(--sub)}
+.resultProject .primaryResult{display:flex;gap:10px;align-items:center;padding:11px 13px;border:1px solid var(--line);background:var(--card);border-radius:9px}
+.primaryResult>div{min-width:0;display:grid;gap:4px}
+.primaryResult b{font-size:13px;overflow-wrap:anywhere;color:var(--heading)}
+.primaryResult small{color:var(--sub);font-size:11px}
+.projectMainResult{margin-top:16px}
+.resultProject .resultButtons button{min-width:74px}
+@media(max-width:1175px){.resultMode #inspector{display:none}.resultMode.expanded #inspector{display:flex}}

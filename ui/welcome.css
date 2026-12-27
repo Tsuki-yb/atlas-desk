@@ -1,0 +1,68 @@
+/* First run and in-app guide */
+#modal.welcome {
+  width:100vw; height:100vh; max-width:100vw; max-height:100vh; border:0; border-radius:0;
+  background:radial-gradient(ellipse at 18% 32%,#37326880,transparent 65%),#090d1c;
+  color:#f6f6ff; padding:clamp(18px,4vh,42px); overflow:auto; color-scheme:dark;
+}
+#modal.welcome::backdrop{background:#090d1c}
+.welcome .firstGrid {
+  margin:auto; width:min(100%,1090px); display:grid; grid-template-columns:46% minmax(0,1fr);
+  min-height:min(640px,86vh); flex:none; border:1px solid #a7aeff32; border-radius:26px;
+  background:#13172b; box-shadow:0 38px 110px #02061785; overflow:hidden;
+}
+.firstIntro,.firstPicker{padding:clamp(30px,4.4vh,52px) clamp(32px,3.6vw,55px);min-width:0;display:flex;flex-direction:column}
+.firstIntro{background:linear-gradient(180deg,#080e2e66,#17225422 35%,#0b102ad9 65%,#0b102a 100%),url("./nebula.webp") 63% center / cover no-repeat}
+.welcomeLogo,.welcomeTips div,.welcomeBar,.firstPicker>header,.firstPicker>footer,#createRow,.welcomeActions,.rootOption b{display:flex;align-items:center;gap:10px}
+.welcomeLogo{font-size:21px;font-weight:650;letter-spacing:1px}
+.welcomeLogo span,.firstPicker>header>span{color:#c8ccfc;font:600 11px 'Segoe UI',sans-serif;letter-spacing:2.1px}
+.welcome .firstIntro h1{font-size:clamp(36px,3.6vw,50px);line-height:1.32;letter-spacing:1px;margin:clamp(34px,7vh,74px) 0 54px;font-weight:650;text-shadow:0 3px 16px #06093166}
+.welcomeTips{margin-top:auto;display:grid;gap:20px}
+.welcomeTips div{align-items:flex-start;gap:14px;color:#b8c3e6;font-size:13px;line-height:1.65}
+.welcomeTips div>svg{flex:none;color:#adb5ff;margin-top:3px}
+.welcomeTips b{display:block;font-size:15px;font-weight:600;color:#f3f3ff;margin-bottom:3px}
+.firstPicker>header,.welcomeBar{justify-content:space-between;min-height:24px}
+.welcome .firstPicker>header{padding:0;background:transparent;border:0}
+.firstPicker p{text-wrap:pretty}
+.firstPicker>header>span{font-size:12px;color:#acacff;letter-spacing:1.4px}
+.welcome .firstPicker h2{font-size:29px;line-height:1.4;font-weight:630;margin:17px 0 9px}
+.firstPicker p{font-size:14px;line-height:1.8;color:#b0b9d7;margin:0}
+.firstPicker p strong{font-family:'Segoe UI',sans-serif;color:#d1d7f7;font-weight:550}
+.welcomeBar{font-size:14px;margin:clamp(15px,3vh,32px) 0 10px}
+.welcome .welcomeLink{font-size:13px;color:#b9bbff;gap:6px}
+.welcome .welcomeLink:hover{color:#fff}
+.welcome button:focus-visible{outline:2px solid #c9d5ff;outline-offset:-3px}
+#welcomeList{display:flex;flex-direction:column;gap:8px;max-height:clamp(158px,26vh,222px);overflow:auto;padding-right:3px}
+.rootOption,.rootEmpty{flex:none;padding:13px 15px;background:#1c223c;border:1px solid #a6b7ff24;border-radius:14px;gap:14px;color:#f7f8ff;text-align:left}
+.rootOption[aria-pressed=true]{border-color:#8f8aff;background:linear-gradient(105deg,#2e3261,#252a4d)}
+.rootOption:hover,.welcomeBrowse:hover{background:#343961}
+.rootOption>svg{color:#b6b5ff;flex:none}
+.rootOption>span{flex:1;min-width:0}
+.rootOption b{align-items:center;font-size:15px;overflow-wrap:anywhere;line-height:1.45;font-weight:600;gap:9px}
+.rootOption em{font-style:normal;color:#d1d3ff;background:#9c98ff29;font-size:11px;border-radius:6px;padding:2px 7px;flex:none}
+.rootOption span span,.rootOption small{display:block;font-size:12px;margin-top:3px;color:#c3cbea;overflow-wrap:anywhere;white-space:normal;line-height:1.5;user-select:text}
+.rootOption small{color:#a0acd5}
+.rootOption i{border:1px solid #7e87b8;border-radius:50%;height:20px;width:20px;display:grid;place-items:center;flex:none}
+.rootOption[aria-pressed=true] i{background:#817cff;border-color:transparent;color:white}
+.rootEmpty{display:grid;justify-items:center;text-align:center;color:#b6c1e4;gap:7px;font-size:13px;padding:20px;border-style:dashed}
+.rootEmpty b{font-size:15px;color:#e0e6ff}
+#welcomeMessage,#createRow,.firstPicker footer{font-size:12px;color:#aeb9de;line-height:1.6}
+#welcomeMessage{margin:12px 0 22px;overflow-wrap:anywhere}
+#welcomeMessage.problem{color:#ffb6c2}
+#createRow{cursor:pointer;color:#d5dbff;margin-top:13px}
+#createRow input{accent-color:#8880ff;width:16px;height:16px;margin:0}
+.welcomeActions{margin-top:auto;display:grid;grid-template-columns:1fr 1.28fr}
+.welcomeActions button{height:46px;border-radius:11px;font-size:14px;font-weight:600}
+.welcomeBrowse{border:1px solid #939fd34d;background:#1f2541}
+#welcomeEnter{color:white;background:linear-gradient(100deg,#7161e7,#5269dc);box-shadow:0 6px 18px #24205c80}
+#welcomeEnter:hover:enabled{filter:brightness(1.15)}
+.firstPicker footer{color:#94a2cb;gap:7px;margin-top:17px}
+.firstPicker footer svg{flex:none}
+@media(max-height:720px){
+ .firstIntro,.firstPicker{padding:23px 30px}.welcome .firstIntro h1{margin:32px 0;font-size:36px}
+ #welcomeList{max-height:185px}.rootOption span span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rootOption small,.rootOption span span{line-height:1.4}
+ .welcomeTips{gap:14px}.welcome .firstPicker h2{font-size:25px;margin:8px 0}
+ .welcomeBar{margin:12px 0 6px}#welcomeMessage{margin:9px 0 16px}
+ .firstPicker footer{margin-top:12px}.rootOption{padding:10px 13px}
+}
+@media(max-width:780px){.welcome .firstGrid{grid-template-columns:1fr}.firstIntro h1,.welcomeTips{display:none}}

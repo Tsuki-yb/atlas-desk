@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+build/
+release/
+Data/
+*.sqlite*
+*.layout
+*_local.*
+.env
+*.key
+*.pem
+*.log
+settings.json
+*.lock

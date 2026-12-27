@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' qrc:;">
+  <title>栖卷 / Atlas Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="activity.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="shelf.css">
+  <link rel="stylesheet" href="labels.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="registration.css">
+  <link rel="stylesheet" href="archReview.css">
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand"><img src="mark.svg" alt=""><strong>栖卷</strong><span>Atlas Desk</span></div>
+    <button class="workspace" data-do="choose" title="切换工作区"><i data-icon="cube"></i><span><small>当前工作区</small><b id="workspace">选择文件夹</b></span><i data-icon="switch"></i></button>
+    <nav id="nav"></nav>
+    <div class="footnav">
+      <button data-do="studio" title="管理工具"><i data-icon="layers"></i><em>管理工具</em><i data-icon="right"></i></button>
+      <button data-do="navigate" data-page="registration" title="AI 登记中心"><i data-icon="spark"></i><em>AI 登记中心</em><i data-icon="diagonal"></i></button>
+      <button data-do="settings" title="工作区设置"><i data-icon="gear"></i><em>工作区设置</em></button>
+    </div>
+    <div class="local"><i data-icon="shield"></i><span>本地存储<small id="scanTime">未开始扫描</small></span></div>
+  </aside>
+  <div id="body">
+    <header>
+      <button class="tool" id="toggleRail" data-do="toggleRail" aria-label="展开或收起导航"><i data-icon="rail"></i></button>
+      <button class="textlink" id="backProject" data-do="backProject" hidden><i data-icon="back"></i>返回项目</button>
+      <div class="crumb"><span id="workspaceName">工作区</span><i data-icon="right"></i><b id="crumb">项目总览</b></div>
+      <div class="search"><i data-icon="search"></i><input id="query" aria-label="搜索" placeholder="搜索项目与产物…" autocomplete="off" maxlength="180"><button class="tool" id="clearQuery" data-do="clearQuery" title="清除搜索" hidden><i data-icon="close"></i></button><button type="button" class="commandKey" data-do="command" title="统一搜索 · Ctrl K"><kbd>Ctrl K</kbd></button></div>
+      <div class="workspaceCLI" aria-label="工作区 CLI 快速启动">
+        <button id="cliPlace" data-do="cliPlace" title="选择 CLI 启动位置"><i data-icon="folder"></i><span>根目录</span><i data-icon="down"></i></button>
+        <button data-do="launchGlobal" data-engine="codex"><i data-icon="terminal"></i>Codex</button>
+        <button data-do="launchGlobal" data-engine="claude"><i data-icon="rays"></i>Claude Code</button>
+      </div>
+      <button class="tool" data-do="scan" id="refresh" title="重新扫描 · F5" aria-label="重新扫描"><i data-icon="refresh"></i></button>
+      <button class="tool" data-do="theme" id="themeToggle" title="切换外观" aria-label="切换外观"><i data-icon="sun"></i></button>
+      <button class="tool" data-do="shortcuts" title="快捷操作 · ?" aria-label="快捷操作"><i data-icon="help"></i></button>
+    </header>
+    <div id="stage"><main id="main"></main><aside id="inspector"></aside></div>
+  </div>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="wait" hidden><div class="spin"></div><span id="status"></span></div>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="art.js"></script><script src="studio.js"></script><script src="projects.js"></script><script src="reader.js"></script><script src="workspace.js"></script><script src="activity.js"></script><script src="timeline.js"></script><script src="shelf.js"></script><script src="labels.js"></script><script src="portfolio.js"></script><script src="results.js"></script><script src="archReview.js"></script><script src="registration.js"></script><script src="desk.js"></script><script src="welcome.js"></script><script src="app.js"></script>
+</body>
+</html>
